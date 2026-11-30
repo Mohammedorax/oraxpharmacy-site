@@ -12,6 +12,7 @@
    ============================================================ */
 @font-face{font-family:"SA Hazm";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/SAHazm-Regular.ttf") format("truetype")}
 @font-face{font-family:"SA Hazm";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/SAHazm-Medium.ttf") format("truetype")}
+@font-face{font-family:"SA Hazm Headings";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/SAHazm-SemiBold.ttf") format("truetype")}
 
 /* ============================================================
    Tokens
@@ -199,6 +200,11 @@ section[id]{scroll-margin-top:96px}
 .w480{font-variation-settings:"wght" 480}
 .w500{font-variation-settings:"wght" 500}
 .display-serif{font-family:var(--font-serif);font-weight:400;line-height:1.30}
+/* Headings only: SemiBold 600. Body text stays regular/medium. */
+h1,h2,h3,h4,.hero-title,.hero-wordmark,.sec-title,.brand-name,.flow-name,
+.download-card h3,.sys-card h3,.callout blockquote{
+  font-family:"SA Hazm Headings","SA Hazm","Segoe UI",Tahoma,sans-serif;font-weight:600;
+}
 
 /* ============================================================
    Navigation
