@@ -229,6 +229,7 @@ h1,h2,h3,h4,.hero-title,.hero-wordmark,.sec-title,.brand-name,.flow-name,
   background:var(--teal-deep);display:grid;place-items:center;
   font-size:18px;line-height:1;box-shadow:0 6px 14px -8px rgba(27,91,78,.7);
 }
+.brand-mark::before{content:"";width:19px;height:19px;background:white;clip-path:polygon(34% 0,66% 0,66% 34%,100% 34%,100% 66%,66% 66%,66% 100%,34% 100%,34% 66%,0 66%,0 34%,34% 34%)}
 .brand-name{font-size:20px;font-weight:500;line-height:1.1;color:var(--ink)}
 .brand-name small{display:block;font-size:12px;font-weight:400;color:var(--muted-strong);font-family:var(--font-ui);direction:ltr;text-align:right;letter-spacing:.02em}
 .nav-links{display:flex;align-items:center;gap:var(--s6);list-style:none;margin:0;padding:0}
@@ -554,16 +555,22 @@ html.js-reveal .reveal.in{opacity:1;transform:none}
   .artifact{position:static;width:100%;transform:none!important}
 
   .nav-links{
-    display:none;position:absolute;top:100%;right:var(--s6);left:var(--s6);
+    position:absolute;top:100%;right:var(--s6);left:var(--s6);
     background:#fff;border:1px solid var(--hairline);border-radius:var(--r-card);
     padding:var(--s3);box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:0;
   }
-  .nav-links.open{display:flex}
+  .nav[data-menu-ready] .nav-links:not(.open){display:none}
+  .nav:not([data-menu-ready]) .nav-inner{flex-wrap:wrap;gap:var(--s2)}
+  .nav:not([data-menu-ready]) .nav-links{
+    position:static;flex:1 0 100%;flex-flow:row wrap;justify-content:center;gap:var(--s2);
+    padding:0;background:none;border:none;box-shadow:none;
+  }
+  .nav:not([data-menu-ready]) .nav-links a{display:inline-block;padding:var(--s2);border:0}
   .nav-links a{padding:var(--s3) var(--s4);border-bottom:1px solid var(--fog)}
   .nav-links a:last-child{border-bottom:0}
   .nav-links a::after{display:none}
   .nav-cta{display:none}
-  .hamburger{display:flex}
+  .nav[data-menu-ready] .hamburger{display:flex}
 }
 @media (max-width:767px){
   body{font-size:16px}
@@ -647,7 +654,7 @@ html.js-reveal .reveal.in{opacity:1;transform:none}
 <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
   <div class="nav-inner">
     <a class="brand" href="#home" aria-label="أوراكس فارماسي OraxPharmacy — الرئيسية">
-      <span class="brand-mark" aria-hidden="true">🏥</span>
+      <span class="brand-mark" aria-hidden="true"></span>
       <span class="brand-name">أوراكس فارماسي<small class="ui-latin w400">OraxPharmacy</small></span>
     </a>
     <button class="hamburger" id="hamburger" type="button" aria-label="فتح قائمة التنقل" aria-controls="navLinks" aria-expanded="false">
@@ -844,20 +851,21 @@ html.js-reveal .reveal.in{opacity:1;transform:none}
     <div class="sec-head reveal">
       <p class="eyebrow">التحميل</p>
       <h2 class="sec-title" id="downloadTitle">جاهز للعمل على ويندوز</h2>
-      <p class="sec-intro">ثبّت النظام على Windows 10 أو 11، أو تصفّح المستودع ووثائق البناء والاختبار.</p>
+    <p class="sec-intro">إصدار 15 ديسمبر 2026 · تجربة 30 يومًا على Windows 10 و11 بنواة 64 بت. يتطلب ‎.NET Framework 4.8 ويشمل SQL Server LocalDB.</p>
     </div>
     <div class="download-grid">
-      <a class="download-card glass-surface reveal" href="downloads/OraxPharmacy-1.0.0-Setup.exe" download>
+      <a class="download-card glass-surface reveal" href="https://github.com/Mohammedorax/oraxpharmacy-site/releases/download/v2026.12.15/OraxPharmacy-Setup.exe" download>
         <span class="sys-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5 11 5.5v6H4zM12.5 5.4 20 4.5v7h-7.5zM4 12.5h7v6L4 17.5zM12.5 12.5H20v7.5l-7.5-1z"/></svg></span>
-        <h3>تحميل لـ Windows</h3>
-        <p>النسخة 1.0.0 · Windows 10 / 11 · ملف تثبيت واحد بنقرة واحدة</p>
-        <span class="pill-primary">تنزيل المثبّت</span>
+        <h3>تنزيل نسخة Windows</h3>
+        <p>ملف واحد يجهّز التخزين المحلي. خذ نسخة احتياطية قبل الترقية، وغيّر كلمات المرور الأولية قبل إدخال بيانات حقيقية.</p>
+        <span class="pill pill-primary">تنزيل المثبّت <bdi dir="ltr">73.5 MB</bdi></span>
       </a>
-      <a class="download-card glass-surface reveal" href="https://github.com/Mohammedorax/oraxpharmacy">
+      <a class="download-card glass-surface reveal" href="https://github.com/Mohammedorax/oraxpharmacy-site/releases/tag/v2026.12.15">
         <span class="sys-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5M13 5l-2 14"/></svg></span>
-        <h3>الكود المصدري</h3>
-        <p>المستودع الخاص بالتطبيق، أدلة البناء، وبوابة الجودة.</p>
-        <span class="pill-ghost">استعراض المشروع</span>
+        <h3>التحقق من التنزيل</h3>
+        <p>المثبّت غير موقّع بشهادة Windows. طابق بصمة SHA-256 قبل التشغيل.</p>
+        <code dir="ltr" style="overflow-wrap:anywhere;font-size:14px;line-height:1.6;user-select:all">1b95cfe1849d544543a04a7ae763f6e011e0fe2e87d4481cf0c40dfa07b54785</code>
+        <span class="pill pill-ghost">تفاصيل الإصدار</span>
       </a>
     </div>
   </div>
@@ -871,7 +879,7 @@ html.js-reveal .reveal.in{opacity:1;transform:none}
     <div class="footer-top">
       <div class="footer-brand">
         <div class="brand">
-          <span class="brand-mark" aria-hidden="true">🏥</span>
+          <span class="brand-mark" aria-hidden="true"></span>
           <span class="brand-name">أوراكس فارماسي<small class="ui-latin w400">OraxPharmacy</small></span>
         </div>
         <p>نظام إدارة صيدليات متكامل يجمع المخزون والفواتير والفريق والتقارير في مساحة عمل واحدة.</p>
@@ -973,6 +981,7 @@ html.js-reveal .reveal.in{opacity:1;transform:none}
   burger.addEventListener("click", function () {
     setMenu(burger.getAttribute("aria-expanded") !== "true");
   });
+  burger.closest(".nav").setAttribute("data-menu-ready", "");
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && burger.getAttribute("aria-expanded") === "true") {
       setMenu(false);
