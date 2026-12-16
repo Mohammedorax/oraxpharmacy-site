@@ -2,6 +2,12 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<link rel="canonical" href="https://oraxph.pages.dev/">
+<meta name="theme-color" content="#173b36">
+<meta property="og:url" content="https://oraxph.pages.dev/">
+<meta property="og:title" content="وراكس فارم | إدارة الصيدليات">
+<meta property="og:description" content="استعرض شاشات البيع والمخزون والحسابات وجرّب النظام على Windows لمدة 30 يومًا.">
+<meta property="og:image" content="https://oraxph.pages.dev/assets/screenshots/sales-view.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="وراكـــس فــــارم لإدارة الصيدليات على Windows. شاهد شاشات البيع والشراء والجرد والمحاسبة، ونزّل تجربة 30 يومًا.">
 <title>وراكـــس فــــارم | Orax Pharm لإدارة الصيدليات</title>
@@ -131,7 +137,24 @@ footer .wrap{padding-block:26px;flex-wrap:wrap;color:var(--muted);font-size:15px
 dialog{padding:0;width:min(96%,1500px);max-width:none;border-radius:20px;border:1px solid var(--line);color:var(--ink);background:var(--paper)}
 dialog::backdrop{background:rgb(5 12 10/.8)}
 dialog .row{justify-content:space-between;padding:8px 14px}
-dialog img{display:block;max-width:100%;max-height:80vh;margin:auto}
+dialog img{display:block;max-width:100%;max-height:calc(90vh - 142px);max-height:calc(90dvh - 142px);margin:auto}
+dialog .row{gap:6px;font-size:16px}
+dialog .icon{flex:none}
+dialog .browse{border-top:1px solid var(--line);background:var(--base)}
+.browse a{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.browse button{display:flex;gap:5px;align-items:center;min-height:44px;padding:4px 8px;border-radius:10px}
+.browse button:hover{background:var(--tint)}
+.browse button:first-child svg{transform:rotate(180deg)}
+@media(max-width:460px){dialog .row{padding:6px;font-size:14px}.browse button{padding:3px}.browse svg{width:17px}}
+@media(max-height:420px){dialog img{max-height:55vh}dialog .row{padding-block:2px}}
+#check-file{padding:12px 0;font-size:15px}
+#check-file label{display:inline-flex;align-items:center;min-height:42px;cursor:pointer;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+#check-file:focus-within label{outline:2px solid var(--green);outline-offset:2px}
+#check-file input{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+#check-file output{display:block;font-weight:600}
+#check-file [data-match=true]{color:var(--green)}
+#check-file [data-match=false]{color:#ba3939}
+[data-theme=dark] #check-file [data-match=false]{color:#ffaba4}
 html:has(dialog[open]){overflow:hidden}
 @keyframes fade-in-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:no-preference){
@@ -284,7 +307,15 @@ header{position:relative;height:auto;margin-bottom:30px}.bar{background:#0e1917}
 <p>لنظام Windows 10 أو 11 بنواة 64 بت. يتطلب <bdi dir="ltr">.NET Framework 4.8</bdi>.</p>
 <a class="btn primary" id="installer" href="https://github.com/Mohammedorax/oraxpharmacy-site/releases/download/v2026.12.16/OraxPharmacy-Setup.exe"><svg><use href="#down"/></svg>تنزيل المثبّت <bdi dir="ltr">73.5 MB</bdi></a>
 <p class="small">المثبّت غير موقّع بشهادة Windows. طابق بصمة الملف قبل التشغيل.</p>
-<details><summary>بصمة التحقق SHA-256</summary><code>843b43c4098d32a69c02c6be1c0dacd7dc29a54dcb88b7837d323c3f451994a8</code></details>
+<details><summary>التحقق من ملف التثبيت</summary>
+<div id="check-file" hidden>
+<p>اختر المثبّت بعد تنزيله لمقارنة بصمته على جهازك. لن يُرفع الملف.</p>
+<label for="local-file">اختيار ملف المثبّت</label>
+<input type="file" id="local-file" accept=".exe" aria-describedby="result">
+<output id="result" role="status"></output>
+</div>
+<span class="small">بصمة SHA-256</span>
+<code id="digest">843b43c4098d32a69c02c6be1c0dacd7dc29a54dcb88b7837d323c3f451994a8</code></details>
 </article>
 <article><h3><svg aria-hidden="true"><use href="#box"/></svg>طريقة التثبيت</h3>
 <ol class="steps" role="list">
@@ -297,7 +328,14 @@ header{position:relative;height:auto;margin-bottom:30px}.bar{background:#0e1917}
 </div></div></section>
 </main>
 <footer><div class="wrap"><a class="brand" href="#home">وراكـــس فــــارم</a><a dir="ltr" href="mailto:orax2004@gmail.com">orax2004@gmail.com</a><a href="#home">العودة للأعلى ↑</a></div></footer>
-<dialog id="viewer" aria-labelledby="caption"><div class="row"><strong id="caption"></strong><button class="icon" aria-label="إغلاق المعاينة">×</button></div><img alt=""></dialog>
+<dialog id="viewer" aria-labelledby="caption">
+<div class="row"><strong id="caption" aria-live="polite"></strong><button class="icon" aria-label="إغلاق المعاينة">×</button></div>
+<img alt="">
+<div class="row browse">
+<button id="prev"><svg aria-hidden="true"><use href="#arrow"/></svg>السابقة</button>
+<a id="full" target="_blank" rel="noopener">الحجم الأصلي</a>
+<button id="next">التالية<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+</div></dialog>
 <script>
 const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
 const root=document.documentElement,nav=$('#navigation'),menu=$('#menu'),theme=$('#theme');
@@ -306,7 +344,8 @@ setTheme(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
 try{setTheme(localStorage.getItem('orax-theme')||root.dataset.theme)}catch{}
 theme.onclick=()=>{setTheme(root.dataset.theme==='dark'?'light':'dark');try{localStorage.setItem('orax-theme',root.dataset.theme)}catch{}};
 function toggleMenu(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
-menu.onclick=()=>toggleMenu(!nav.classList.contains('open'));
+menu.onclick=()=>{const open=!nav.classList.contains('open');toggleMenu(open);if(open)nav.querySelector('a').focus({preventScroll:true})};
+nav.addEventListener('focusout',e=>{if(e.relatedTarget&&!nav.contains(e.relatedTarget)&&e.relatedTarget!==menu)toggleMenu(false)});
 document.addEventListener('click',event=>{if(!menu.contains(event.target))toggleMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggleMenu(false);menu.focus()}});
 const sections=all('main section'), links=all('#navigation a');
@@ -340,12 +379,57 @@ all('[data-view]').forEach(btn=>btn.onclick=()=>{
  $('#analysis b').textContent=btn.textContent;$('#analysis .caption span').textContent=btn.dataset.info
 });
 const viewer=$('#viewer');
+const gallery=[
+ ...all('#screens a,[data-preview]').map(a=>({url:a.href,title:a.textContent})),
+ ...all('[data-view]').map(b=>({url:new URL('assets/screenshots/'+b.dataset.view+'.png',document.baseURI).href,title:b.textContent}))
+];
+let position=0;
+function preview(url,title){
+ position=gallery.findIndex(item=>item.url===url);
+ $('#caption').textContent=title;
+ $('#viewer img').alt=title;
+ $('#viewer img').src=url;
+ $('#full').href=url;
+}
+function move(step){
+ const item=gallery[(position+step+gallery.length)%gallery.length];
+ preview(item.url,item.title)
+}
+$('#prev').onclick=()=>move(-1);
+$('#next').onclick=()=>move(1);
+viewer.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?1:-1)}
+});
 all('.shot,[data-preview]').forEach(b=>b.onclick=e=>{
  e.preventDefault();const i=b.querySelector('img');if(i)loadPicture(i);const src=i?i.src:b.href;
  if(!viewer.showModal){window.open(src,'_blank','noopener');return}
- $('#caption').textContent=i?i.alt:b.textContent;$('#viewer img').src=src;$('#viewer img').alt=$('#caption').textContent;viewer.showModal()
+ preview(src,i?i.alt:b.textContent);viewer.showModal()
 });
 $('#viewer button').onclick=()=>viewer.close();
 viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+if(window.crypto?.subtle&&window.Blob?.prototype.arrayBuffer){
+ const input=$('#local-file'), result=$('#result');
+ $('#check-file').hidden=false;
+ input.onchange=async()=>{
+  const file=input.files[0];
+  if(!file)return;
+  input.value='';
+  input.disabled=true;
+  delete result.dataset.match;
+  result.textContent='جارٍ حساب البصمة…';
+  try{
+   let match=false;
+   if(file.size===73491456){
+    const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+    const hex=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
+    match=hex===$('#digest').textContent.trim();
+   }
+   result.dataset.match=String(match);
+   result.textContent=match?'تطابق الملف مع المثبّت المنشور.':'الملف لا يطابق المثبّت المنشور. تحقّق من اختيار الملف واكتمال التنزيل قبل تشغيله.';
+  }catch{result.textContent='تعذّرت قراءة الملف. أعد اختياره أو قارن البصمة يدويًا.'}
+  finally{input.disabled=false}
+ }
+}
 </script>
 </body></html>
